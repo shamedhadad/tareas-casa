@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E4A72">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Tareas de casa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<style>
+/* Hoja de rondas de cocina: hora grande a la izquierda, un solo botón grande por tarea.
+   Solo tema claro y tipografía del sistema: carga instantánea en celulares de gama baja. */
+:root{--bg:#fff;--ink:#14233a;--mut:#4f5f71;--line:#d9e1ea;--soft:#f1f5f9;--navy:#1E4A72;--or:#F07E22;--or-d:#A8500B;--or-bg:#fff3e8;--bad:#b3261e;--bad-bg:#fdecea;--ok-bg:#e9f0f7;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.top{background:var(--navy);color:#fff;padding:16px 16px 18px}
+.in{max-width:760px;margin:0 auto}
+.top h1{margin:0;font-size:28px;line-height:1.15}
+.top p{margin:2px 0 0;font-size:17px;opacity:.9}
+.bar{height:12px;border-radius:6px;background:rgba(255,255,255,.25);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);border-radius:6px}
+main{max-width:760px;margin:0 auto;padding:12px 16px 90px}
+h2{font-size:22px;line-height:1.2;margin:22px 0 8px}
+.muted{color:var(--mut)}.small{font-size:15px}
+.aviso{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:17px;background:var(--soft)}
+.aviso.mal{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.aviso.ok{background:var(--ok-bg);color:var(--navy)}
+.ahora{border:3px solid var(--or);background:var(--or-bg);border-radius:18px;padding:16px;margin:14px 0}
+.ahora .et{font-size:16px;font-weight:700;color:var(--or-d)}
+.ahora .hr{font-size:34px;font-weight:800;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.ahora .nm{font-size:26px;font-weight:750;line-height:1.2;margin:4px 0}
+.ahora .q{font-size:18px;margin:6px 0 12px}
+.menu{background:#fff;border-radius:12px;padding:10px 12px;margin:0 0 12px;white-space:pre-line;border:1px solid var(--line)}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:16px;background:var(--navy);color:#fff;font-size:21px;font-weight:750}
+.go.foto{background:var(--or-d)}
+.go[disabled]{opacity:.55}
+.sin{display:block;margin:10px auto 0;background:none;border:0;color:var(--mut);text-decoration:underline;font-size:16px;min-height:44px;padding:6px}
+.fila{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.fila .hr{font-weight:750;color:var(--navy);font-variant-numeric:tabular-nums}
+.fila .nm{font-weight:650;line-height:1.25}
+.fila .x{font-size:15px;color:var(--mut)}
+.chico{min-height:52px;min-width:96px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:17px;padding:6px 12px}
+.chico.foto{background:var(--or-d)}
+.hecha .nm{color:var(--mut)}
+.hecha .ok{color:var(--navy);font-weight:700;font-size:16px;white-space:nowrap}
+.corr{min-height:48px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;font-size:16px;color:var(--mut)}
+.tarde{color:var(--or-d);font-weight:700}
+.vence{color:var(--bad);font-weight:700}
+.chk{width:26px;height:26px;vertical-align:-6px}
+.velo{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,20,35,.6);display:flex;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
+.dlg{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:520px}
+.dlg p{font-size:21px;font-weight:650;margin:0 0 16px;line-height:1.3}
+.dlg .go+.go{margin-top:10px}
+.go.gris{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.go.rojo{background:var(--bad)}
+.toast{position:fixed;left:12px;right:12px;bottom:14px;margin:0 auto;max-width:520px;background:var(--navy);color:#fff;padding:16px;border-radius:16px;font-size:19px;font-weight:650;text-align:center;z-index:40}
+.hide{display:none!important}
+input[type=text]{width:100%;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:12px;min-height:52px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:22px;padding:4px 4px 4px 14px}
+.chip button{border:0;background:none;min-width:44px;min-height:44px;font-size:22px;color:var(--mut)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:22px;padding:8px 16px;min-height:44px;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--soft);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:30px;line-height:1.05;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi span{font-size:15px;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 14px;min-height:44px;font-size:16px}
+.btn.on{background:var(--or-d);border-color:var(--or-d);color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.c,th.c{text-align:center;width:46px}
+.dot{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:middle}
+.s-ok{background:var(--navy)}.s-late{background:var(--or)}.s-miss{background:var(--bad-bg);border:3px solid var(--bad)}.s-pend{border:2px dashed var(--mut)}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:6px 0}
+.leyenda span{display:inline-flex;gap:6px;align-items:center}
+.flag{display:inline-block;font-size:12px;background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:1px 6px;margin:2px 2px 0 0}
+.flag.i{background:var(--soft);color:var(--mut)}
+.th{width:60px;height:60px;border-radius:8px;object-fit:cover;background:var(--soft);display:block;border:1px solid var(--line)}
+.hb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.hb .tr{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.hb .tr i{display:block;height:100%;background:var(--navy)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums}
+.tier{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.tier div{border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.tier div.on{border-color:var(--or);background:var(--or-bg)}
+a{color:var(--navy)}
+@media (max-width:420px){.fila{grid-template-columns:54px minmax(0,1fr) auto}td.c,th.c{width:34px;padding:6px 1px}.dot{width:22px;height:22px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><h1 id="hola">Tareas de casa</h1><p id="fecha"></p><div class="bar"><i id="bar" style="width:0"></i></div></div></header>
+<nav class="tabs hide" id="tabs"></nav>
+<main id="main"><p class="muted">Cargando…</p></main>
+<input type="file" id="cam" accept="image/*" capture="environment" class="hide">
+<div id="capa"></div>
+<div class="toast hide" id="toast" role="status" aria-live="polite"></div>
+<script src="logica.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
