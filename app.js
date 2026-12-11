@@ -331,7 +331,8 @@
   }
   function vHoy(c) {
     var f = hoyF(), ts = L.tareasDe(f, c.tareas, c.aj, c.aus), aus = c.aus.indexOf(f) >= 0, cuenta = { ok: 0, late: 0, miss: 0, pend: 0 };
-    ts.forEach(function (t) { cuenta[L.estado(c.reg, f, t, c.now)]++; });
+    var antes = f < c.aj.inicio, est = function (t) { var s = L.estado(c.reg, f, t, c.now); return antes && s === 'miss' ? 'pend' : s; };
+    ts.forEach(function (t) { cuenta[est(t)]++; });
     var des = c.reg[f + '|desayuno'];
     var visto = D.vistoAyudante ? Math.round((Date.now() - D.vistoAyudante) / 60000) : null;
     var h = estadoRed(false) + '<div class="row" style="justify-content:space-between"><h2 style="margin:10px 0">Checklist de hoy</h2>' +
@@ -340,9 +341,10 @@
       '<div class="kpi"><b>' + (des ? hm(des.ts) : '—') + '</b><span>desayuno (meta 9:30)</span></div>' +
       '<div class="kpi"><b>' + cuenta.miss + '</b><span>vencidas sin hacer</span></div>' +
       '<div class="kpi"><b>' + (visto === null ? '—' : visto < 60 ? visto + ' min' : Math.round(visto / 60) + ' h') + '</b><span>desde que su celular se conectó</span></div></div>' +
+      (antes ? '<p class="small muted">Día de práctica: el conteo empieza el ' + esc(largo(c.aj.inicio)) + '.</p>' : '') +
       leyenda() + '<div class="scroll"><table><thead><tr><th>Límite</th><th>Tarea</th><th>Estado</th><th>Foto</th></tr></thead><tbody>' +
       (ts.length ? ts.map(function (t) {
-        var s = L.estado(c.reg, f, t, c.now), r = c.reg[f + '|' + t.id];
+        var s = est(t), r = c.reg[f + '|' + t.id];
         return '<tr><td>' + hora(t.h) + '</td><td>' + esc(t.n) + (r ? '<br>' + banderas(r) : '') + '</td><td style="white-space:nowrap">' + dot(s) + ' ' + (r ? hm(r.ts) : '') + '</td><td>' + celdaFoto(r, t) + '</td></tr>';
       }).join('') : '<tr><td colspan="4">Hoy no hay tareas.</td></tr>') + '</tbody></table></div>';
     $('#main').innerHTML = h;

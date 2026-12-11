@@ -1,6 +1,6 @@
 /* Guarda la app en el teléfono para que abra al instante y sin señal.
    Las peticiones a Google (datos) no pasan por aquí: van directo a la red. */
-var VERSION = 'casa-v3';
+var VERSION = 'casa-v4';
 var ARCHIVOS = ['./', 'index.html', 'app.js', 'logica.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(ARCHIVOS); }).then(function () { return self.skipWaiting(); }));
